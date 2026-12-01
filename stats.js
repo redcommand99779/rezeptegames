@@ -8,17 +8,8 @@ window.spielRunde = function () {};
 (function () {
   if (!GOATCOUNTER_CODE) return;
 
-  // Der eigene Admin-Modus der Rezeptseite (gleiche Herkunft) zählt nicht mit
-  function adminModus() {
-    try {
-      return localStorage.getItem("adminModus") === "1";
-    } catch {
-      return false;
-    }
-  }
-
   function zaehlen(daten) {
-    if (adminModus() || !window.goatcounter || !window.goatcounter.count) return;
+    if (!window.goatcounter || !window.goatcounter.count) return;
     window.goatcounter.count(daten);
   }
 
