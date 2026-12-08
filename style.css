@@ -74,6 +74,7 @@ button:focus-visible {
 
 .kopf {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -330,4 +331,168 @@ body.startseite {
 body.startseite .untertitel,
 body.startseite .hinweis {
   text-shadow: 0 1px 8px var(--bg), 0 0 4px var(--bg);
+}
+
+/* Vier gewinnt */
+.vier-feld {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: min(100%, 420px);
+  padding: 0.5rem;
+  background: var(--karte-bg);
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+}
+
+.vier-spalte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.vier-spalte:hover {
+  background: rgba(var(--akzent-rgb), 0.1);
+}
+
+.stein {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(232, 233, 255, 0.08);
+}
+
+.stein.s1 {
+  background: #00f0ff;
+  box-shadow: 0 0 8px #00f0ff;
+}
+
+.stein.s2 {
+  background: #ff2ea6;
+  box-shadow: 0 0 8px #ff2ea6;
+}
+
+.button.leise[aria-pressed="true"] {
+  color: var(--akzent);
+  border-color: var(--akzent);
+  box-shadow: 0 0 10px rgba(var(--akzent-rgb), 0.35);
+}
+
+/* Wort-Rätsel */
+.wort-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: min(100%, 340px);
+}
+
+.wort-feld {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  font-size: clamp(1.3rem, 7vw, 1.9rem);
+  font-weight: 700;
+  background: var(--karte-bg);
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+}
+
+.wort-feld.richtig,
+.taste.richtig {
+  color: #0a0c16;
+  background: #5dff8a;
+  border-color: #5dff8a;
+}
+
+.wort-feld.vorhanden,
+.taste.vorhanden {
+  color: #0a0c16;
+  background: #ffe14d;
+  border-color: #ffe14d;
+}
+
+.wort-feld.falsch,
+.taste.falsch {
+  opacity: 0.55;
+  background: #2c3157;
+}
+
+.tastatur {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(100%, 420px);
+  margin-top: 1.25rem;
+}
+
+.tasten-reihe {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+}
+
+.taste {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--karte-bg);
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.taste.breit {
+  flex: 1.7;
+}
+
+/* Zutaten fangen */
+.fangen-leinwand {
+  display: block;
+  width: min(100%, 360px);
+  aspect-ratio: 320 / 420;
+  background: #0d1220;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+}
+
+/* Schiebepuzzle */
+.schieben-feld {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  background: var(--karte-bg);
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+}
+
+.schieben-feld button {
+  font-family: var(--font);
+  font-size: clamp(1.2rem, 7vw, 1.8rem);
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(var(--akzent-rgb), 0.12);
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.schieben-feld button:hover {
+  border-color: var(--akzent);
+}
+
+.schieben-feld .leer {
+  display: block;
 }
